@@ -56,8 +56,8 @@ python xxx_control.py
 
 ## 3. Controle Cinemático
 
-O controle cinemático modela o EndoWrist como uma cadeia cinemática serial e determina a posição cartesiana da extremidade da pinça a partir dos ângulos articulares, utilizando transformações homogêneas sucessivas ou parâmetros de Denavit-Hartenberg (DH). Os resultados são validados por meio da comparação com a posição de uma esfera posicionada na extremidade da pinça e monitorada diretamente no MuJoCo.
+O controle cinemático (kine_control) modela o EndoWrist como uma cadeia cinemática serial e determina a posição cartesiana da extremidade da pinça a partir dos ângulos articulares, utilizando transformações homogêneas sucessivas ou parâmetros de Denavit-Hartenberg (DH). Os resultados são validados por meio da comparação com a posição de uma esfera posicionada na extremidade da pinça e monitorada diretamente no MuJoCo.
 
 ## 4. Controle Dinâmico
 
-O controle dinâmico calcula os torques articulares a partir das posições, velocidades e acelerações das juntas, considerando também as forças externas obtidas no MuJoCo. A modelagem é baseada nas equações de Lagrange e considera as propriedades inerciais do mecanismo e sua interação com o ambiente simulado.
+O controle dinâmico (dyna_control) calcula os torques articulares a partir das posições, velocidades e acelerações das juntas, considerando também as forças externas obtidas no MuJoCo. A modelagem é baseada nas equações de Lagrange e considera as propriedades inerciais do mecanismo e sua interação com o ambiente simulado.
