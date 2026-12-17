@@ -51,7 +51,7 @@ Os scripts de controle também inicializam automaticamente o modelo e seu respec
 Cada controlador pode ser executado diretamente pelo Python:
 
 ```bash
-python xxx_control.py
+python xxxx_control.py
 ```
 
 ## 3. Controle Cinemático
