@@ -1,0 +1,89 @@
+<mujoco model="PSM1">
+  <compiler angle="radian" boundmass="0.01" boundinertia="1e-5"/>
+
+  <option timestep="0.001" integrator="implicitfast" iterations="50" gravity="0 0 -9.81"/>
+
+  <default>
+    <joint damping="0.1" armature="0.01"/>
+  </default>
+
+  <worldbody>
+    <body name="PSM1_RCM_link">
+      <body name="PSM1_RCM_yaw_link">
+        <inertial pos="0 0 0" mass="0.01" diaginertia="1e-5 1e-5 1e-5"/>
+        <body name="PSM1_RCM_pitch_link">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="1e-5 1e-5 1e-5"/>
+          <body name="PSM1_adaptor_link" pos="0 0 0.4826" quat="0 0.707107 -0.707107 0">
+            <inertial pos="0 0 0" mass="0.01" diaginertia="1e-5 1e-5 1e-5"/>
+            <body name="pinca_x_link" pos="0 0 0">
+              <inertial pos="0 0 0" mass="0.01" diaginertia="1e-5 1e-5 1e-5"/>
+              <joint name="pos_x" type="slide" axis="1 0 0" range="-1 1"/>
+
+              <body name="pinca_y_link" pos="0 0 0">
+                <inertial pos="0 0 0" mass="0.01" diaginertia="1e-5 1e-5 1e-5"/>
+                <joint name="pos_y" type="slide" axis="0 1 0" range="-1 1"/>
+
+                <body name="pinca_z_link" pos="0 0 0">
+                  <inertial pos="0 0 0" mass="0.01" diaginertia="1e-5 1e-5 1e-5"/>
+                  <joint name="pos_z" type="slide" axis="0 0 1" range="-1 1"/>
+
+                  <geom name="base" type="box" size="0.045 0.025 0.03" pos="-0.005 0 -0.1196" mass="0" contype="0" conaffinity="0" rgba="0.1 0.45 1.0 1"/>
+
+                  <body name="PSM1_roll_link" pos="-0.025 0 0.467">
+                    <joint name="roll" range="-4.53786 4.53786" actuatorfrcrange="-1000 1000"/>
+                    <geom size="0.0043725 0.279812" pos="0 0 -0.27678" quat="0 1 0 0" type="cylinder" rgba="1.0 0.45 0.0 1"/>
+                    <body name="PSM1_wrist_pitch_link" quat="0.5 -0.5 -0.5 -0.5">
+                      <joint name="wrist_pitch" range="-1.39626 1.39626" actuatorfrcrange="-1000 1000"/>
+                      <geom size="0.00314775 0.0072637 0.00319285" pos="0.0042213 -1.255e-05 -3.155e-05" quat="0.5 -0.5 0.5 0.5" type="box" rgba="1.0 0.85 0.0 1"/>
+                      <body name="PSM1_wrist_yaw_link" pos="0.0091 0 0" quat="0.5 -0.5 -0.5 -0.5">
+                        <joint name="wrist_yaw" range="-1.39626 1.39626" actuatorfrcrange="-1000 1000"/>
+                        <site name="gripper_tip" type="sphere" pos="5e-7 0.009652 0" size="0.0005" rgba="1 0 0 1"/>
+                        <geom size="0.0006145 0.000615 0.0027305" pos="5e-07 0 -0.0001145" type="box" rgba="0.0 0.85 0.9 1"/>
+                        <body name="PSM1_jaw_link">
+                          <inertial pos="0 0 0" mass="0.001" diaginertia="1e-06 1e-06 1e-06"/>
+                          <joint name="jaw" range="-0.349066 1.39626" actuatorfrcrange="-1000 1000"/>
+                        </body>
+                        <body name="PSM1_jaw_1_link">
+                          <joint name="jaw_1" range="-1.5707 1.5707" actuatorfrcrange="-1000 1000"/>
+                          <geom size="0.0024125 0.0060325 0.0015" pos="5e-07 0.0036195 0.000469" type="box" rgba="0.05 0.85 0.35 1"/>
+                        </body>
+                        <body name="PSM1_jaw_2_link">
+                          <joint name="jaw_2" range="-1.5707 1.5707" actuatorfrcrange="-1000 1000"/>
+                          <geom size="0.0024125 0.0060325 0.0015" pos="-5e-07 0.0036195 -0.0004945" type="box" rgba="0.95 0.15 0.65 1"/>
+                        </body>
+                        <body name="PSM1_tool_tip_link" pos="0 0.0102 0" quat="0.5 -0.5 0.5 0.5"/>
+                      </body>
+                    </body>
+                  </body>
+
+                </body>
+              </body>
+            </body>
+
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <equality>
+    <joint joint1="jaw_1" joint2="jaw" polycoef="0 0.5 0 0 0"/>
+    <joint joint1="jaw_2" joint2="jaw" polycoef="0 -0.5 0 0 0"/>
+  </equality>
+
+  <actuator>
+    <motor name="roll_torque" joint="roll" gear="1" ctrllimited="true" ctrlrange="-10 10"/>
+    <motor name="wrist_pitch_torque" joint="wrist_pitch" gear="1" ctrllimited="true" ctrlrange="-5 5"/>
+    <motor name="wrist_yaw_torque" joint="wrist_yaw" gear="1" ctrllimited="true" ctrlrange="-5 5"/>
+    <motor name="jaw_torque" joint="jaw" gear="1" ctrllimited="true" ctrlrange="-5 5"/>
+    <motor name="jaw_1_torque" joint="jaw_1" gear="1" ctrllimited="true" ctrlrange="-5 5"/>
+    <motor name="jaw_2_torque" joint="jaw_2" gear="1" ctrllimited="true" ctrlrange="-5 5"/>
+
+    <velocity name="roll_vel" joint="roll" kv="0.1" ctrllimited="true" ctrlrange="-10 10"/>
+    <velocity name="wrist_pitch_vel" joint="wrist_pitch" kv="0.05" ctrllimited="true" ctrlrange="-10 10"/>
+    <velocity name="wrist_yaw_vel" joint="wrist_yaw" kv="0.05" ctrllimited="true" ctrlrange="-10 10"/>
+    <velocity name="jaw_vel" joint="jaw" kv="0.05" ctrllimited="true" ctrlrange="-10 10"/>
+    <velocity name="jaw_1_vel" joint="jaw_1" kv="0.05" ctrllimited="true" ctrlrange="-10 10"/>
+    <velocity name="jaw_2_vel" joint="jaw_2" kv="0.05" ctrllimited="true" ctrlrange="-10 10"/>
+  </actuator>
+</mujoco>
